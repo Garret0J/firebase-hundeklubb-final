@@ -48,7 +48,7 @@ const userName = (user: User) => user.displayName?.trim() || user.email?.split('
 const dogCollection = (uid: string) => collection(db, 'users', uid, 'dogs')
 
 function header() {
-  return `<header class="site-header"><a class="brand" href="#" data-home aria-label="Hundeklubben hjem"><span>hundeklubben<span class="green">.</span></span></a><nav class="main-nav"><a href="#about">Om oss</a><a href="#benefits">For medlemmer</a></nav><div class="header-actions">${currentUser ? `<span class="hello">Hei, ${escapeHtml(userName(currentUser))}</span><button class="btn btn-outline btn-small" data-logout>Logg ut</button>` : `<button class="btn btn-outline btn-small" data-login>Logg inn</button><button class="btn btn-dark btn-small" data-register>Bli medlem</button>`}</div></header>`
+  return `<header class="site-header"><a class="brand" href="#" data-home aria-label="Hundeklubben hjem"><span>hundeklubben<span class="green">.</span></span></a><nav class="main-nav"><a href="#about">Om oss</a><a href="#benefits">For medlemmer</a></nav><div class="header-actions">${currentUser ? `<button class="hello" type="button" data-dashboard aria-label="Gå til kontoen din">Hei, ${escapeHtml(userName(currentUser))}</button><button class="btn btn-outline btn-small" data-logout>Logg ut</button>` : `<button class="btn btn-outline btn-small" data-login>Logg inn</button><button class="btn btn-dark btn-small" data-register>Bli medlem</button>`}</div></header>`
 }
 
 function footer() {
@@ -69,6 +69,7 @@ function frame(content: string) {
   }))
   app.querySelector('[data-login]')?.addEventListener('click', () => { screen = 'login'; render() })
   app.querySelector('[data-register]')?.addEventListener('click', () => { screen = 'register'; render() })
+  app.querySelector('[data-dashboard]')?.addEventListener('click', () => { screen = 'dashboard'; history.replaceState(null, '', `${location.pathname}${location.search}`); render() })
   app.querySelector('[data-logout]')?.addEventListener('click', async () => { await signOut(auth) })
 }
 
