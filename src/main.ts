@@ -48,11 +48,11 @@ const userName = (user: User) => user.displayName?.trim() || user.email?.split('
 const dogCollection = (uid: string) => collection(db, 'users', uid, 'dogs')
 
 function header() {
-  return `<header class="site-header"><a class="brand" href="#" data-home aria-label="Hundeklubben hjem"><span class="brand-mark">h</span><span>hundeklubben<span class="green">.</span></span></a><nav class="main-nav"><a href="#about">Om oss</a><a href="#benefits">For medlemmer</a></nav><div class="header-actions">${currentUser ? `<span class="hello">Hei, ${escapeHtml(userName(currentUser))}</span><button class="btn btn-outline btn-small" data-logout>Logg ut</button>` : `<button class="btn btn-outline btn-small" data-login>Logg inn</button><button class="btn btn-dark btn-small" data-register>Bli medlem</button>`}</div></header>`
+  return `<header class="site-header"><a class="brand" href="#" data-home aria-label="Hundeklubben hjem"><span>hundeklubben<span class="green">.</span></span></a><nav class="main-nav"><a href="#about">Om oss</a><a href="#benefits">For medlemmer</a></nav><div class="header-actions">${currentUser ? `<span class="hello">Hei, ${escapeHtml(userName(currentUser))}</span><button class="btn btn-outline btn-small" data-logout>Logg ut</button>` : `<button class="btn btn-outline btn-small" data-login>Logg inn</button><button class="btn btn-dark btn-small" data-register>Bli medlem</button>`}</div></header>`
 }
 
 function footer() {
-  return `<footer class="site-footer"><a class="brand" href="#" data-home><span class="brand-mark">h</span><span>hundeklubben<span class="green">.</span></span></a><span>Gode turer starter med gode venner.</span><span>Laget med 🐾 i Norge · 2026</span></footer>`
+  return `<footer class="site-footer"><a class="brand" href="#" data-home><span>hundeklubben<span class="green">.</span></span></a><span>Gode turer starter med gode venner.</span><span>Laget med 🐾 i Norge · 2026</span></footer>`
 }
 
 function frame(content: string) {
