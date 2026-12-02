@@ -82,6 +82,11 @@ function authPage(mode: 'login' | 'register', message = '') {
       const password = String(form.get('password'))
       if (registering) {
         const displayName = String(form.get('displayName')).trim()
+        if (!displayName) {
+          busy = false
+          authPage(mode, 'Skriv inn navnet ditt.')
+          return
+        }
         const credential = await createUserWithEmailAndPassword(auth, email, password)
         await updateProfile(credential.user, { displayName })
         await setDoc(doc(db, 'users', credential.user.uid), { displayName, email: credential.user.email, createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
