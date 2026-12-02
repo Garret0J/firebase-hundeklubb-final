@@ -25,12 +25,12 @@ import {
 // Web app configuration is intended to be used in the browser. Firestore
 // Security Rules below enforce access; never put an Admin SDK key here.
 const firebaseApp = initializeApp({
-  apiKey: 'AIzaSyCF8ZYl4l-VAuyZKx7pmxIixN8no6gYz_Q',
-  authDomain: 'innlogging-f887d.firebaseapp.com',
-  projectId: 'innlogging-f887d',
-  storageBucket: 'innlogging-f887d.firebasestorage.app',
-  messagingSenderId: '564444532257',
-  appId: '1:564444532257:web:a0434e221d343348245d60',
+  apiKey: 'AIzaSyCFHDfDsFcJLzWWHmwtuXayM_igTsd44a0',
+  authDomain: 'hundeklubben-4799f.firebaseapp.com',
+  projectId: 'hundeklubben-4799f',
+  storageBucket: 'hundeklubben-4799f.firebasestorage.app',
+  messagingSenderId: '382756978436',
+  appId: '1:382756978436:web:8ab76619568a65f9f6da51',
 })
 const auth = getAuth(firebaseApp)
 const db = getFirestore(firebaseApp)

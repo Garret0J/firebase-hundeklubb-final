@@ -13,11 +13,9 @@ Et lite digitalt fellesskap for hunder og menneskene deres. Medlemmer kan oppret
 
 ## Kom i gang
 
-1. Åpne prosjektet i Firebase Console. Appen bruker prosjektet `innlogging-f887d`.
-2. I **Authentication → Sign-in method**, aktiver **Email/Password**.
-3. Opprett Firestore-databasen i prosjektet dersom den ikke finnes.
-4. Åpne **Firestore Database → Rules**, lim inn innholdet fra `firestore.rules` og trykk **Publish**.
-5. Installer avhengighetene og start utviklingsserveren:
+1. Åpne Firebase-prosjektet `hundeklubben-4799f` i Firebase Console.
+2. **Email/Password** er aktivert under Authentication. Firestore-databasen ligger i EU (`eur3`), og reglene fra `firestore.rules` er publisert.
+3. Installer avhengighetene og start utviklingsserveren:
 
    ```sh
    npm install
@@ -25,6 +23,8 @@ Et lite digitalt fellesskap for hunder og menneskene deres. Medlemmer kan oppret
    ```
 
 Firebase Web-konfigurasjonen i `src/main.ts` er klientkonfigurasjon, ikke en Admin-nøkkel. Den gir ikke i seg selv tilgang til data; publiserte Firestore-regler håndhever eierskapet. Ikke legg en Firebase Admin SDK-nøkkel i nettleserkoden.
+
+`firebase.json` og `.firebaserc` peker Firebase CLI til riktig prosjekt og regelsett. Etter `npx firebase-tools login` kan reglene publiseres på nytt med `npx firebase-tools deploy --only firestore:rules`.
 
 ## Datamodell
 
