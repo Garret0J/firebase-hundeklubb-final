@@ -58,6 +58,15 @@ function footer() {
 function frame(content: string) {
   app.innerHTML = `${header()}${content}${footer()}`
   app.querySelectorAll('[data-home]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); screen = currentUser ? 'dashboard' : 'home'; render() }))
+  app.querySelectorAll<HTMLAnchorElement>('.main-nav a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+    if (screen === 'home') return
+    event.preventDefault()
+    const targetId = link.hash.slice(1)
+    screen = 'home'
+    render()
+    history.replaceState(null, '', `#${targetId}`)
+    requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }))
   app.querySelector('[data-login]')?.addEventListener('click', () => { screen = 'login'; render() })
   app.querySelector('[data-register]')?.addEventListener('click', () => { screen = 'register'; render() })
   app.querySelector('[data-logout]')?.addEventListener('click', async () => { await signOut(auth) })
